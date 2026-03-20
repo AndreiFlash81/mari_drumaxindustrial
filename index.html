@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SC Drumax Industrial SRL - Fabrica de Materiale de Constructii</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #415a77 100%);
+            color: #fff;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 30px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #f77f00;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #f77f00;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 30px 100px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #f77f00;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 40px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: #f77f00;
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #d66a00;
+            transform: translateY(-2px);
+        }
+
+        /* Produse */
+        .produse {
+            padding: 80px 30px;
+            background: #f4f4f4;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #0d1b2a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .produse-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .produs-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .produs-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .produs-header {
+            padding: 30px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .produs-card:nth-child(1) .produs-header { background: linear-gradient(135deg, #415a77, #1b263b); }
+        .produs-card:nth-child(2) .produs-header { background: linear-gradient(135deg, #6b705c, #3a3f32); }
+        .produs-card:nth-child(3) .produs-header { background: linear-gradient(135deg, #3d405b, #22223b); }
+        .produs-card:nth-child(4) .produs-header { background: linear-gradient(135deg, #bc6c25, #8a4e1c); }
+
+        .produs-icon {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .produs-header h3 {
+            font-size: 1.4rem;
+        }
+
+        .produs-body {
+            padding: 25px 30px;
+        }
+
+        .produs-body p {
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        .produs-body ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .produs-body ul li {
+            padding: 6px 0;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+
+        .produs-body ul li:last-child {
+            border-bottom: none;
+        }
+
+        .produs-body ul li::before {
+            content: "\2714";
+            color: #f77f00;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* Despre */
+        .despre {
+            padding: 80px 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .despre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .despre-text h2 {
+            font-size: 2rem;
+            color: #0d1b2a;
+            margin-bottom: 20px;
+        }
+
+        .despre-text p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .despre-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #0d1b2a, #1b263b);
+            color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .highlight-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #f77f00;
+        }
+
+        .highlight-label {
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Avantaje */
+        .avantaje {
+            padding: 80px 30px;
+            background: #0d1b2a;
+            color: #fff;
+        }
+
+        .avantaje .section-title {
+            color: #fff;
+        }
+
+        .avantaje .section-subtitle {
+            color: #aaa;
+        }
+
+        .avantaje-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .avantaj {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .avantaj-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .avantaj h3 {
+            color: #f77f00;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .avantaj p {
+            color: #aaa;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 80px 30px;
+            background: #f4f4f4;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0d1b2a;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #f77f00;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #f77f00;
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #d66a00;
+            transform: translateY(-2px);
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+        }
+
+        .contact-info p {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0d1b2a;
+            color: #aaa;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer span {
+            color: #f77f00;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 15px;
+                font-size: 0.9rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .despre-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">DRUMAX <span>Industrial</span></div>
+            <ul>
+                <li><a href="#acasa">Acasa</a></li>
+                <li><a href="#produse">Produse</a></li>
+                <li><a href="#despre">Despre Noi</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero" id="acasa">
+            <h1>Materiale de Constructii <span>la Standard Industrial</span></h1>
+            <p>SC Drumax Industrial SRL - fabrica de beton, ciment, asfalt si adezivi industriali. Calitate garantata pentru proiectele dumneavoastra.</p>
+            <a href="#contact" class="hero-btn">Solicita Oferta</a>
+        </div>
+    </header>
+
+    <!-- Produse -->
+    <section class="produse" id="produse">
+        <h2 class="section-title">Produsele Noastre</h2>
+        <p class="section-subtitle">Materiale de constructii produse in fabrica proprie</p>
+        <div class="produse-grid">
+
+            <div class="produs-card">
+                <div class="produs-header">
+                    <div class="produs-icon">&#9881;</div>
+                    <h3>Beton</h3>
+                </div>
+                <div class="produs-body">
+                    <p>Beton de inalta calitate pentru orice tip de proiect.</p>
+                    <ul>
+                        <li>Beton C8/10 - C35/45</li>
+                        <li>Beton autocompactant</li>
+                        <li>Beton pentru fundatii</li>
+                        <li>Transport cu autobetoniere</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="produs-card">
+                <div class="produs-header">
+                    <div class="produs-icon">&#127968;</div>
+                    <h3>Ciment</h3>
+                </div>
+                <div class="produs-body">
+                    <p>Ciment de calitate superioara pentru constructii durabile.</p>
+                    <ul>
+                        <li>Ciment Portland CEM I</li>
+                        <li>Ciment compozit CEM II</li>
+                        <li>Ambalaje: saci 25kg / 40kg</li>
+                        <li>Livrare vrac cu cisterna</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="produs-card">
+                <div class="produs-header">
+                    <div class="produs-icon">&#128739;</div>
+                    <h3>Asfalt</h3>
+                </div>
+                <div class="produs-body">
+                    <p>Mixturi asfaltice pentru drumuri si platforme industriale.</p>
+                    <ul>
+                        <li>Asfalt BA16 / BA22</li>
+                        <li>Mixturi asfaltice la cald</li>
+                        <li>Asfalt pentru parcari</li>
+                        <li>Asfalt pentru drumuri grele</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="produs-card">
+                <div class="produs-header">
+                    <div class="produs-icon">&#128218;</div>
+                    <h3>Adezivi Industriali</h3>
+                </div>
+                <div class="produs-body">
+                    <p>Adezivi profesionali pentru aplicatii industriale.</p>
+                    <ul>
+                        <li>Adeziv pentru gresie si faianta</li>
+                        <li>Adeziv pentru polistiren</li>
+                        <li>Adeziv structural</li>
+                        <li>Adeziv rezistent la apa</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Despre -->
+    <section class="despre" id="despre">
+        <div class="despre-content">
+            <div class="despre-text">
+                <h2>Despre SC Drumax Industrial SRL</h2>
+                <p>Suntem producatori de materiale de constructii cu fabrica proprie dotata cu echipamente moderne. Controlul calitatii se face in laboratorul nostru intern, garantand conformitatea cu standardele europene.</p>
+                <p>Livram rapid in toata zona, cu flota proprie de transport. Fie ca aveti nevoie de cantitati mici sau comenzi industriale de volum mare, suntem pregatiti sa raspundem nevoilor dumneavoastra.</p>
+            </div>
+            <div class="despre-highlights">
+                <div class="highlight">
+                    <div class="highlight-number">500+</div>
+                    <div class="highlight-label">Clienti Activi</div>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-number">15+</div>
+                    <div class="highlight-label">Ani pe Piata</div>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-number">50K+</div>
+                    <div class="highlight-label">Tone / An</div>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-number">100%</div>
+                    <div class="highlight-label">Certificat Calitate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avantaje -->
+    <section class="avantaje">
+        <h2 class="section-title">De Ce Sa Ne Alegi</h2>
+        <p class="section-subtitle">Avantajele colaborarii cu Drumax Industrial</p>
+        <div class="avantaje-grid">
+            <div class="avantaj">
+                <div class="avantaj-icon">&#9989;</div>
+                <h3>Calitate Certificata</h3>
+                <p>Toate produsele sunt testate in laborator propriu si certificate conform standardelor in vigoare.</p>
+            </div>
+            <div class="avantaj">
+                <div class="avantaj-icon">&#128666;</div>
+                <h3>Livrare Rapida</h3>
+                <p>Flota proprie de transport asigura livrarea prompta direct pe santier.</p>
+            </div>
+            <div class="avantaj">
+                <div class="avantaj-icon">&#128176;</div>
+                <h3>Preturi Competitive</h3>
+                <p>Producator direct - fara intermediari. Preturi avantajoase pentru comenzi de volum.</p>
+            </div>
+            <div class="avantaj">
+                <div class="avantaj-icon">&#129309;</div>
+                <h3>Suport Tehnic</h3>
+                <p>Echipa noastra va ofera consultanta gratuita pentru alegerea materialelor potrivite.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contacteaza-ne</h2>
+        <p class="section-subtitle">Solicita o oferta sau trimite-ne intrebarea ta</p>
+        <div class="contact-container">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="destinatar">Destinatar</label>
+                    <input type="email" id="destinatar" value="contact@drumaxindustrial.ro" readonly style="background: #eee; color: #666;">
+                </div>
+                <div class="form-group">
+                    <label for="titlu">Titlu (Subiect)</label>
+                    <input type="text" id="titlu" placeholder="Ex: Solicitare oferta beton C25/30" required>
+                </div>
+                <div class="form-group">
+                    <label for="continut">Continut Mesaj</label>
+                    <textarea id="continut" placeholder="Descrieti cantitatea, tipul materialului si locatia de livrare..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Trimite Mesajul</button>
+            </form>
+            <div class="contact-info">
+                <p><strong>SC Drumax Industrial SRL</strong></p>
+                <p>Email: contact@drumaxindustrial.ro</p>
+                <p>Telefon: +40 XXX XXX XXX</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <span>SC Drumax Industrial SRL</span>. Toate drepturile rezervate.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const destinatar = document.getElementById('destinatar').value;
+            const titlu = encodeURIComponent(document.getElementById('titlu').value);
+            const continut = encodeURIComponent(document.getElementById('continut').value);
+
+            const mailtoLink = 'mailto:' + destinatar + '?subject=' + titlu + '&body=' + continut;
+            window.location.href = mailtoLink;
+        });
+    </script>
+
+</body>
+</html>
